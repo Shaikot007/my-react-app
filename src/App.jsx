@@ -23,6 +23,17 @@ function App() {
     setIsVisible(!isVisible);
   };
 
+  // Tracks the real-time value as the user types
+  const [inputValue, setInputValue] = useState('');
+
+  // Tracks the snapshot value to display on the screen after clicking the button
+  const [displayedValue, setDisplayedValue] = useState('');
+
+  // Handles updating the display state when the button is clicked
+  const handleButtonClick = () => {
+    setDisplayedValue(inputValue);
+  };
+
   return (
     <div className="counter-container">
       <h1>React Counter</h1>
@@ -50,6 +61,33 @@ function App() {
 
         {/* 4. Conditionally render the text using short-circuit evaluation */}
         {isVisible && <h1>Hello React</h1>}
+      </div>
+
+      <div style={{ padding: '20px', fontFamily: 'sans-serif' }}>
+        <h1>Input Value Display</h1>
+
+        {/* Container for input and button */}
+        <div style={{ marginBottom: '15px' }}>
+          <input
+            type="text"
+            placeholder="Type something..."
+            value={inputValue}
+            onChange={(e) => setInputValue(e.target.value)}
+            style={{ padding: '8px', marginRight: '8px', fontSize: '16px' }}
+          />
+
+          <button
+            onClick={handleButtonClick}
+            style={{ padding: '8px 16px', fontSize: '16px', cursor: 'pointer' }}
+          >
+            Display Value
+          </button>
+        </div>
+
+        {/* Screen area where the text displays after clicking */}
+        <div style={{ marginTop: '20px', fontSize: '18px', fontWeight: 'bold' }}>
+          {displayedValue && <p>Submitted Value: {displayedValue}</p>}
+        </div>
       </div>
     </div>
   );
