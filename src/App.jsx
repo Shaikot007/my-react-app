@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useRef } from 'react';
+import { useEffect } from 'react';
 import './App.css';
 
 function App() {
@@ -55,6 +56,10 @@ function App() {
       name: "Alex"
     });
   };
+
+  useEffect(() => {
+    console.log('Component Loaded');
+  }, []); // Empty array ensures this runs only once on mount
 
   return (
     <div className="counter-container">
@@ -136,6 +141,10 @@ function App() {
         <p>Name: {user.name}</p>
         <p>Age: {user.age}</p>
         <button onClick={changeName}>Change Name</button>
+      </div>
+
+      <div>
+        <h1>Welcome to React</h1>
       </div>
     </div>
   );
