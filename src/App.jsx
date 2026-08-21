@@ -44,6 +44,18 @@ function App() {
     inputRef.current.focus();
   };
 
+  const [user, setUser] = useState({
+    name: "Monib",
+    age: 25
+  });
+
+  const changeName = () => {
+    setUser({
+      ...user,
+      name: "Alex"
+    });
+  };
+
   return (
     <div className="counter-container">
       <h1>React Counter</h1>
@@ -118,6 +130,12 @@ function App() {
         >
           Focus Input
         </button>
+      </div>
+
+      <div>
+        <p>Name: {user.name}</p>
+        <p>Age: {user.age}</p>
+        <button onClick={changeName}>Change Name</button>
       </div>
     </div>
   );
