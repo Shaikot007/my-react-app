@@ -20,6 +20,7 @@ body {
 h1 {
   margin-bottom: 1.5rem;
   font-size: 2rem;
+  color: #ffffff;
 }
 
 .counter-display {
