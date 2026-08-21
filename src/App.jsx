@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useRef } from 'react';
 import './App.css';
 
 function App() {
@@ -15,10 +16,10 @@ function App() {
     setCount(prevCount => prevCount - 1);
   };
 
-  // 1. Initialize state to track visibility (true = visible, false = hidden)
+  // Initialize state to track visibility (true = visible, false = hidden)
   const [isVisible, setIsVisible] = useState(true);
 
-  // 2. Define handler function to flip the boolean value
+  // Define handler function to flip the boolean value
   const toggleVisibility = () => {
     setIsVisible(!isVisible);
   };
@@ -32,6 +33,15 @@ function App() {
   // Handles updating the display state when the button is clicked
   const handleButtonClick = () => {
     setDisplayedValue(inputValue);
+  };
+
+  // Create a reference container initialized to null
+  const inputRef = useRef(null);
+
+  // Define the click handler function
+  const handleFocus = () => {
+    // Access the raw DOM element and apply focus
+    inputRef.current.focus();
   };
 
   return (
@@ -54,12 +64,12 @@ function App() {
       </div>
 
       <div style={{ padding: '20px', fontFamily: 'sans-serif' }}>
-        {/* 3. Render the Show/Hide button */}
+        {/* Render the Show/Hide button */}
         <button onClick={toggleVisibility}>
           Show/Hide
         </button>
 
-        {/* 4. Conditionally render the text using short-circuit evaluation */}
+        {/* Conditionally render the text using short-circuit evaluation */}
         {isVisible && <h1>Hello React</h1>}
       </div>
 
@@ -88,6 +98,26 @@ function App() {
         <div style={{ marginTop: '20px', fontSize: '18px', fontWeight: 'bold' }}>
           {displayedValue && <p>Submitted Value: {displayedValue}</p>}
         </div>
+      </div>
+
+      <div style={{ padding: '20px', fontFamily: 'sans-serif' }}>
+        <h1>React useRef Focus Demo</h1>
+
+        {/* Bind the ref container to the HTML input element */}
+        <input
+          ref={inputRef}
+          type="text"
+          placeholder="Click the button to focus me..."
+          style={{ padding: '8px', marginRight: '10px', fontSize: '16px' }}
+        />
+
+        {/* Trigger the handleFocus function on click */}
+        <button
+          onClick={handleFocus}
+          style={{ padding: '8px 16px', fontSize: '16px', cursor: 'pointer' }}
+        >
+          Focus Input
+        </button>
       </div>
     </div>
   );
